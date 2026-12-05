@@ -23,8 +23,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 4004,
-      "sha256": "12a62691135dc4fd986031b8a8ceb2fee04122cdeb6b74ecc78f437f222545fa",
+      "bytes": 4152,
+      "sha256": "eb67fa0a4aa39d8fc693e66372728ab23b9f0ad26ecb10290bb2019557cede52",
       "origin": "release-specific"
     },
     {
@@ -131,8 +131,8 @@
     },
     {
       "path": "scripts/documentary-files.mjs",
-      "bytes": 3547,
-      "sha256": "4906b9a172fc71fe1c20c8ab36f3cb7e5b19f458f2f5fb1253e74bf340f6675c",
+      "bytes": 3764,
+      "sha256": "edb22a7b0a64251d1d6265d0e605dfeed8213d8d2883832801e0e097edcef6e5",
       "origin": "allowlisted-source"
     },
     {
@@ -227,8 +227,8 @@
     },
     {
       "path": "tests/documentary-files.test.js",
-      "bytes": 5599,
-      "sha256": "9bfc326458ab0e955e950880fcd16ed0e5d9521abd242ced6306b4bb327f809e",
+      "bytes": 7608,
+      "sha256": "40cef84457e9c107c613d9c69d4ffa4fe459b34cd49d5ae3b76d1471d5145f67",
       "origin": "allowlisted-source"
     },
     {

@@ -1,11 +1,13 @@
 import { mkdir, writeFile, readFile, open, rename } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
-import { resolve, join } from 'node:path';
+import { resolve, join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { createExportPlan, exportFrames, renderExportSVG } from '../js/export.js';
 import { exportSubtitles } from '../js/audio.js';
 
 const sha256 = (value) => createHash('sha256').update(value).digest('hex');
 const json = (value) => JSON.stringify(value, null, 2) + '\n';
+const repositoryRoot = fileURLToPath(new URL('..', import.meta.url));
 
 // Every frame is real SVG, written sequentially with a hash ledger. Only a
 // successful final manifest certifies that the requested sequence was written.
@@ -13,7 +15,7 @@ const json = (value) => JSON.stringify(value, null, 2) + '\n';
 export async function writeDocumentaryFiles(result, directory, { signal, onProgress = () => {} } = {}) {
   signal?.throwIfAborted();
   const plan = createExportPlan(result.project);
-  const projectText = json(plan.project), output = resolve(directory);
+  const projectText = json(plan.project), output = resolve(repositoryRoot, directory);
   const rendererFiles = ['engine.js', 'rigs.js', 'renderer.js', 'export.js', 'audio.js', 'production-schema.js', 'production.js', 'auto-documentary.js'];
   const renderer = createHash('sha256');
   for (const file of rendererFiles) { renderer.update(file); renderer.update(await readFile(new URL(`../js/${file}`, import.meta.url))); }
@@ -22,7 +24,9 @@ export async function writeDocumentaryFiles(result, directory, { signal, onProgr
     projectSha256: sha256(projectText), rendererSha256: renderer.digest('hex'), nodeVersion: process.version,
     frameLedger: 'frames.jsonl' };
   signal?.throwIfAborted();
-  await mkdir(output); // intentionally neither recursive nor overwrite-capable
+  // Create missing parents recursively, but reserve the run directory exclusively.
+  await mkdir(dirname(output), { recursive: true });
+  await mkdir(output);
   let ledger;
   const saveManifest = async () => {
     await writeFile(join(output, 'manifest.pending.json'), json(manifest), { flag: 'wx' });

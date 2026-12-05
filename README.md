@@ -48,13 +48,14 @@ and relinked separately after loading a saved project.
 Write and verify a complete sequence using a new output directory:
 
 ```sh
-mkdir -p out
 npm run produce -- samples/underwater-bilingual.txt --out out/example-documentary
 npm run verify:production -- out/example-documentary
 npm run capabilities
 ```
 
-The producer refuses an existing output directory. It writes actual 1920 x 1080 SVG frames
+Relative `--out` paths are resolved once against the repository root, regardless
+of the working directory. Missing parent directories are created automatically;
+the producer refuses an existing output directory. It writes actual 1920 x 1080 SVG frames
 on a 30 FPS schedule, project and shot metadata, subtitle files, a SHA-256 frame
 ledger, and a manifest that distinguishes completed, failed and cancelled jobs.
 The verifier checks each frame's integrity, XML, dimensions and timestamps.

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtemp, readFile, writeFile, readdir, rm, access } from 'node:fs/promises';
+import { mkdtemp, readFile, writeFile, readdir, rm, access, cp, mkdir } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { execFile } from 'node:child_process';
@@ -44,6 +44,36 @@ test('the real production CLI writes every SVG frame, project, subtitles and an 
   assert.equal(await readFile(join(output, 'manifest.json'), 'utf8'), original);
   await writeFile(join(output, 'frame-000001.svg'), 'corrupted');
   await assert.rejects(exec('python3', ['-B', 'scripts/verify-documentary.py', output]), /Frame integrity failed/);
+});
+
+test('the production CLI resolves relative --out once from the repository root and creates missing parents', async (t) => {
+  // GitHub Actions checks out into work/<repository>/<repository>.
+  const directory = await workspace(t), repository = join(directory, 'work', 'pelagic-animation-studio', 'pelagic-animation-studio');
+  const scripts = join(repository, 'scripts');
+  await mkdir(scripts, { recursive: true });
+  await cp(new URL('../package.json', import.meta.url), join(repository, 'package.json'));
+  await cp(new URL('../js/', import.meta.url), join(repository, 'js'), { recursive: true });
+  for (const file of ['produce-documentary.mjs', 'documentary-files.mjs']) {
+    await cp(new URL(`../scripts/${file}`, import.meta.url), join(scripts, file));
+  }
+  const script = join(directory, 'script.txt');
+  await writeFile(script, 'A fish swims.');
+  for (const [name, cwd] of [['root', repository], ['scripts', scripts], ['outside', directory]]) {
+    await t.test(`called from ${name}`, async () => {
+      const relativeOutput = name === 'root' ? join('output', 'pelagic-documentary') : join('output', name, 'pelagic-documentary');
+      const output = join(repository, relativeOutput);
+      const args = [join(scripts, 'produce-documentary.mjs'), script, '--out', relativeOutput];
+      const { stdout } = await exec(process.execPath, args, { cwd });
+      const result = JSON.parse(stdout);
+      assert.equal(result.directory, output);
+      assert.equal(result.state, 'complete'); assert.equal(result.framesWritten, 90);
+      assert.equal((await readdir(output)).filter((file) => file.endsWith('.svg')).length, 90);
+      if (cwd !== repository) await assert.rejects(access(join(cwd, relativeOutput)), { code: 'ENOENT' });
+      const manifest = await readFile(join(output, 'manifest.json'), 'utf8');
+      await assert.rejects(exec(process.execPath, args, { cwd }), /EEXIST/);
+      assert.equal(await readFile(join(output, 'manifest.json'), 'utf8'), manifest);
+    });
+  }
 });
 
 test('cancelling a frame run retains a clearly incomplete directory and refuses a completion certificate', async (t) => {
