@@ -12,29 +12,28 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Get project files
+      - name: Checkout project
         uses: actions/checkout@v4
 
-      - name: Find and package SVG scenes
-        shell: bash
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Run project tests
+        run: npm test
+
+      - name: Generate SVG animation
         run: |
-          mkdir -p output
-          mapfile -d '' files < <(
-            find . -type f -name '*.svg' \
-              -not -path './.git/*' -print0
-          )
+          npm run produce -- samples/underwater-bilingual.txt --out output/pelagic-documentary
 
-          if [ "${#files[@]}" -eq 0 ]; then
-            echo "No SVG files found."
-            exit 1
-          fi
+      - name: Verify generated frames
+        run: |
+          npm run verify:production -- output/pelagic-documentary
 
-          echo "Found ${#files[@]} SVG files."
-          tar -czf output/pelagic-svg-scenes.tar.gz "${files[@]}"
-
-      - name: Upload SVG artifact
+      - name: Upload animation files
         uses: actions/upload-artifact@v4
         with:
-          name: pelagic-svg-scenes
-          path: output/pelagic-svg-scenes.tar.gz
+          name: pelagic-svg-documentary
+          path: output/pelagic-documentary/
           if-no-files-found: error
