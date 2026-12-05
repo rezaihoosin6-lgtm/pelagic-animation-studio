@@ -1,0 +1,53 @@
+{
+  "format": "pelagic-publication-security-scan",
+  "version": 1,
+  "status": "passed",
+  "filesScanned": 52,
+  "allowlistedSourceFiles": 46,
+  "secretPatternFindings": 0,
+  "knownConfiguredCredentialMatches": 0,
+  "knownCredentialComparedInMemory": true,
+  "personalPathEmailOrSavedSessionFindings": 0,
+  "unreviewedUrlFindings": 0,
+  "unexpectedFiles": 0,
+  "symlinks": 0,
+  "originalGitHistoryIncluded": false,
+  "ignoreRules": {
+    "passed": true,
+    "sensitivePathsChecked": 28,
+    "publicPathsChecked": 7
+  },
+  "rights": {
+    "proprietary": true,
+    "allRightsReserved": true,
+    "npmLicense": "UNLICENSED",
+    "openSourceLicenseAdded": false
+  },
+  "originalProjectPreserved": {
+    "fileCountVerified": 428,
+    "contentsModesAndModificationTimesUnchanged": true,
+    "gitStatusUnchanged": true
+  },
+  "automatedTests": {
+    "tests": 122,
+    "pass": 122,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "scope": [
+    "All distributed files scanned as UTF-8 text",
+    "Common credential, private-key and JWT patterns",
+    "High-entropy string literal review",
+    "Exact and common-encoding comparison with the configured credential, in memory only",
+    "Personal absolute paths, email addresses and saved session identifiers",
+    "URL host and embedded credential review",
+    "Explicit file allowlist, absence of Git history and symlinks",
+    "Sensitive-path ignore rules",
+    "Original project file hashes, permissions, modification times and Git status"
+  ],
+  "limitations": [
+    "Pattern and exact-match scanning cannot conclusively exclude every unknown or obfuscated secret.",
+    "Automated tests do not certify native browser painting or MP4 rendering."
+  ]
+}

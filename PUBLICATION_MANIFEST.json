@@ -1,0 +1,311 @@
+{
+  "format": "pelagic-publication-manifest",
+  "version": 1,
+  "rights": "Proprietary; all rights reserved",
+  "payloadFiles": [
+    {
+      "path": ".gitignore",
+      "bytes": 1061,
+      "sha256": "ffa42146f24b94dbd5b18d6785e99c2ef9fbff730f1d3ec8bc08f739330f5dbf",
+      "origin": "release-specific"
+    },
+    {
+      "path": "PROPRIETARY.md",
+      "bytes": 637,
+      "sha256": "eb84ee9a9006d05450826ed0830326a89b131d795d012a9f10c64095cd4d73ee",
+      "origin": "release-specific"
+    },
+    {
+      "path": "PUBLICATION_ALLOWLIST.json",
+      "bytes": 2069,
+      "sha256": "75cbee2264a9b77aadc2842213c06ca47e7a2557016b2d4e269bcc75fe2baecb",
+      "origin": "release-specific"
+    },
+    {
+      "path": "README.md",
+      "bytes": 4004,
+      "sha256": "12a62691135dc4fd986031b8a8ceb2fee04122cdeb6b74ecc78f437f222545fa",
+      "origin": "release-specific"
+    },
+    {
+      "path": "index.html",
+      "bytes": 18470,
+      "sha256": "b0fc87285681ff8551943f1a1bf83a0b2a914b74ecfa410667bffc8851c1d506",
+      "origin": "allowlisted-source"
+    },
+    {
+      "path": "js/app.js",
+      "bytes": 38916,
+      "sha256": "2db64f2590bdf36f0dc0c1c22f6a64fa6b18275e5fd6c7f79253db9413d346e4",
+      "origin": "allowlisted-source"
+    },
+    {
+      "path": "js/audio.js",
+      "bytes": 6908,
+      "sha256": "6e14a012f8ba9262ab33fc77d5a469494a90647e5234665641975ec8cbcc7e32",
+      "origin": "allowlisted-source"
+    },
+    {
+      "path": "js/auto-documentary-panel.js",
+      "bytes": 8180,
+      "sha256": "0e7ba90e005ed7f0c1acdeb5819a37d3f3cb8065becaa88b7a9126f365a6ea0b",
+      "origin": "allowlisted-source"
+    },
+    {
+      "path": "js/auto-documentary.js",
+      "bytes": 12825,
+      "sha256": "37d2097f0157a482ad8a39d5e1ac8580dbdec29ab3988e52620784b0533770c5",
+      "origin": "allowlisted-source"
+    },
+    {
+      "path": "js/editor.js",
+      "bytes": 14320,
+      "sha256": "fd9218e86f9cabac7ca14ba411322d078f8eaf74ee67dcbc7974130a9d8ebbb1",
+      "origin": "allowlisted-source"
+    },
+    {
+      "path": "js/engine.js",
+      "bytes": 25696,
+      "sha256": "f026a3b8b0282c49cc4853083bc42f15a337063186c017d335cd2fd874f03635",
+      "origin": "allowlisted-source"
+    },
+    {
+      "path": "js/export.js",
+      "bytes": 4899,
+      "sha256": "cd1ce3aced9405553ace7b0ee71f582561a918875f0c016a44155a5e4dd894e7",
+      "origin": "allowlisted-source"
+    },
+    {
+      "path": "js/production-panel.js",
+      "bytes": 16169,
+      "sha256": "9db164edfd80d4651fc16a10b2e2a05b1ac1cfbaed0f0ec7692c8eea7e2604ad",
+      "origin": "allowlisted-source"
+    },
+    {
+      "path": "js/production-schema.js",
+      "bytes": 7395,
+      "sha256": "4a32f4c9472c71101a2ba8d6088cf75f43d1b1cd980bbe71d08eb2a3d29ce160",
+      "origin": "allowlisted-source"
+    },
+    {
+      "path": "js/production.js",
+      "bytes": 14998,
+      "sha256": "95c791ca9ad9c9224875c8718f4b14aee7e545c88c4310831d348bcc6a5c09c8",
+      "origin": "allowlisted-source"
+    },
+    {
+      "path": "js/providers.js",
+      "bytes": 3850,
+      "sha256": "d5a55a10bc7affe9ddb1521a37e47b2d4a7fc67dbf9756b5ac16f36fda5e48a0",
+      "origin": "allowlisted-source"
+    },
+    {
+      "path": "js/renderer.js",
+      "bytes": 21223,
+      "sha256": "172976de90ffbea556515f0ec5efbe9e1a95fa796224355566839de5c6adab49",
+      "origin": "allowlisted-source"
+    },
+    {
+      "path": "js/rigs.js",
+      "bytes": 2852,
+      "sha256": "fd918c3389506651303d85f7d235302cf0819c13b5113fcf4c03b6e5c31deae0",
+      "origin": "allowlisted-source"
+    },
+    {
+      "path": "package.json",
+      "bytes": 617,
+      "sha256": "0548bfe9440332428e64c398f3c2d39865cdcedbeefdebb857f8fe40b8613028",
+      "origin": "release-specific"
+    },
+    {
+      "path": "samples/underwater-bilingual.txt",
+      "bytes": 264,
+      "sha256": "fd6dbf134ee7806349930c34080ba703bd97403cbc63bb59a7843f2def719a21",
+      "origin": "allowlisted-source"
+    },
+    {
+      "path": "scripts/browser-check.py",
+      "bytes": 5399,
+      "sha256": "063d4c47c06a2a42272f25d035c0406600e3dbbbecbcae8953628c3f012c891e",
+      "origin": "allowlisted-source"
+    },
+    {
+      "path": "scripts/documentary-files.mjs",
+      "bytes": 3547,
+      "sha256": "4906b9a172fc71fe1c20c8ab36f3cb7e5b19f458f2f5fb1253e74bf340f6675c",
+      "origin": "allowlisted-source"
+    },
+    {
+      "path": "scripts/export-frames.mjs",
+      "bytes": 2534,
+      "sha256": "fc66941b56e5c85bfbcce2f5839bc46816b8f7371f2b88336423683c3a6dda58",
+      "origin": "allowlisted-source"
+    },
+    {
+      "path": "scripts/local_capabilities.py",
+      "bytes": 1737,
+      "sha256": "0603c51651fe6e5d89f65220b05252b0d3195c5c172bd6db103d7a373def0cc2",
+      "origin": "allowlisted-source"
+    },
+    {
+      "path": "scripts/produce-documentary.mjs",
+      "bytes": 1866,
+      "sha256": "dd81acfb835fa911aa3bf75acc080612c1d12f9a71377655f01909b065967492",
+      "origin": "allowlisted-source"
+    },
+    {
+      "path": "scripts/profile-renderer.mjs",
+      "bytes": 3035,
+      "sha256": "4e89ac548a9aacc376c7e60ab4ffe065154f5cf761694b70ce0bcd1d6b1e766c",
+      "origin": "allowlisted-source"
+    },
+    {
+      "path": "scripts/serve.py",
+      "bytes": 2870,
+      "sha256": "553d2b674754ece88e4e314bf890e76fedb608e5a6c6d733c70ed83d5505022b",
+      "origin": "allowlisted-source"
+    },
+    {
+      "path": "scripts/verify-documentary.py",
+      "bytes": 4476,
+      "sha256": "0a59fa9bbec0f12ebf0b7eb2f825876ce4b9b951bc1ff73b93fa4d5909af5475",
+      "origin": "allowlisted-source"
+    },
+    {
+      "path": "styles.css",
+      "bytes": 18377,
+      "sha256": "3cccf6421a5942f696cb4d6236a40a83847398788201ea597af99beab7105f10",
+      "origin": "allowlisted-source"
+    },
+    {
+      "path": "tests/app.test.js",
+      "bytes": 16056,
+      "sha256": "42cef9cc1981eb7558187fd0ad0777f9e45c7e2ccf41a97589eac9de79132d53",
+      "origin": "allowlisted-source"
+    },
+    {
+      "path": "tests/audio.test.js",
+      "bytes": 6089,
+      "sha256": "cfb1d6e251d5bb17a71586bf676c62ab5bf1274d4879cc357cb5eb2f1dd81742",
+      "origin": "allowlisted-source"
+    },
+    {
+      "path": "tests/auto-documentary-panel.test.js",
+      "bytes": 6001,
+      "sha256": "47fbf74f522b8accb049541d42550049038bff873903f6b7e1a50c69fd755b4e",
+      "origin": "allowlisted-source"
+    },
+    {
+      "path": "tests/auto-documentary.test.js",
+      "bytes": 8145,
+      "sha256": "e11954e107cf0d3e56f581c20dd7f23efe1abf9c6c6d6478b49350898bc6799c",
+      "origin": "allowlisted-source"
+    },
+    {
+      "path": "tests/browser-check.js",
+      "bytes": 17410,
+      "sha256": "94edcbc50a72f781505ed0220414e5fb95df74242530a86a0c896d36b8d9ae4f",
+      "origin": "allowlisted-source"
+    },
+    {
+      "path": "tests/browser-runner.test.js",
+      "bytes": 2617,
+      "sha256": "cb519ac220f55efbecebea4612935c626d8a6ba2f8123eb3dcfa6c8acb5dafa6",
+      "origin": "allowlisted-source"
+    },
+    {
+      "path": "tests/browser.css",
+      "bytes": 464,
+      "sha256": "db0c306864a97ca25abad2bef7b3576891dceffb6bc07ada9869b926e4872af4",
+      "origin": "allowlisted-source"
+    },
+    {
+      "path": "tests/browser.html",
+      "bytes": 574,
+      "sha256": "257fe05536141d4651cc1e3d269ee247caa7e1c9d0bbbb367534a535cff2d800",
+      "origin": "allowlisted-source"
+    },
+    {
+      "path": "tests/documentary-files.test.js",
+      "bytes": 5599,
+      "sha256": "9bfc326458ab0e955e950880fcd16ed0e5d9521abd242ced6306b4bb327f809e",
+      "origin": "allowlisted-source"
+    },
+    {
+      "path": "tests/editor.test.js",
+      "bytes": 6048,
+      "sha256": "43579e2e2c107d3e3128cf4b54995a33e535a23c3bd8ef30337ce7749cd47d96",
+      "origin": "allowlisted-source"
+    },
+    {
+      "path": "tests/engine.test.js",
+      "bytes": 7435,
+      "sha256": "bc4e307687ee9cceba220e2f72b714bbf3379333437a0e0f136978304b466b92",
+      "origin": "allowlisted-source"
+    },
+    {
+      "path": "tests/export.test.js",
+      "bytes": 4693,
+      "sha256": "416d50aafc588178fe2c8947045072877de1c96690fcaf3cc5cbfae466e687ae",
+      "origin": "allowlisted-source"
+    },
+    {
+      "path": "tests/helpers/fake-browser.js",
+      "bytes": 4585,
+      "sha256": "a4bb0ea02604598dcf6ef0bc3c12ccce6a10905b3e1f460d66fc5fa23b276e80",
+      "origin": "allowlisted-source"
+    },
+    {
+      "path": "tests/helpers/svg-dom.js",
+      "bytes": 1907,
+      "sha256": "07cf9b2114d48d7f8c6d1cf29b9d3b31795930345c5d9a832dcf09dab428ec2f",
+      "origin": "allowlisted-source"
+    },
+    {
+      "path": "tests/phase2.test.js",
+      "bytes": 15346,
+      "sha256": "b3ad7cde462bc7b13b015ecba9a626ec584058246d87ea26a645e79fc27f1c5b",
+      "origin": "allowlisted-source"
+    },
+    {
+      "path": "tests/production-browser-check.js",
+      "bytes": 3796,
+      "sha256": "11dae4735ff27dcdf3be5a61d73ab0635c01d55e24a28e127d45145868be40ba",
+      "origin": "allowlisted-source"
+    },
+    {
+      "path": "tests/production.test.js",
+      "bytes": 7878,
+      "sha256": "427c426c64cc0070fa8e7d3445e997815b6b9945c2f9215929f9bd5a67913893",
+      "origin": "allowlisted-source"
+    },
+    {
+      "path": "tests/providers.test.js",
+      "bytes": 3020,
+      "sha256": "03ee46414881fcb7d09bda1816b1aff8b765dea76718cb4f5ecf54394c1c4cf6",
+      "origin": "allowlisted-source"
+    },
+    {
+      "path": "tests/renderer.test.js",
+      "bytes": 2199,
+      "sha256": "dff5c989540395fdb53986c4b15df37c8e3c868ad989716329900681988aaf61",
+      "origin": "allowlisted-source"
+    },
+    {
+      "path": "tests/retained-renderer.test.js",
+      "bytes": 8704,
+      "sha256": "4809cd18edc9a05375b4032a6320e8d75a423c70184e272839865f954084b5cb",
+      "origin": "allowlisted-source"
+    },
+    {
+      "path": "tests/server.test.js",
+      "bytes": 4205,
+      "sha256": "829bcf8c602c2cd6b0f9b2546b14eaac22014d5b3342d1fa526037358b70fb08",
+      "origin": "allowlisted-source"
+    }
+  ],
+  "releaseRecordsExcludedFromPayloadHashes": [
+    "PUBLICATION_MANIFEST.json",
+    "PUBLICATION_SECURITY_SCAN.json"
+  ]
+}

@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#09141d">
+  <meta name="description" content="Pelagic, a focused SVG animation studio for documentary film.">
+  <title>Pelagic / Animation Studio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-block">
+        <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div>
+          <div class="brand-name">PELAGIC <span>/</span> STUDIO</div>
+          <div class="project-name" id="project-name">Ocean field notes</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span class="save-status" id="save-status"><i></i> Ready</span>
+        <button class="button button-quiet" id="new-project" type="button" title="Start a new blank project">New project</button>
+        <button class="button button-quiet" id="save-project" type="button" title="Download project JSON">Save JSON</button>
+        <button class="button button-quiet" id="open-production" type="button">Production</button>
+        <button class="button button-quiet" id="open-auto-production" type="button">Auto Documentary</button>
+        <button class="button button-accent" id="export-video" type="button" title="Prepare a 1080p export plan; MP4 encoder is not connected">Export plan</button>
+        <label class="icon-button" title="Load a Pelagic project JSON file">
+          <span aria-hidden="true">↥</span>
+          <span class="sr-only">Load project</span>
+          <input id="load-project" type="file" accept="application/json,.json">
+        </label>
+      </div>
+    </header>
+
+    <details class="production-panel auto-documentary-panel" id="auto-panel" open>
+      <summary>Auto Documentary · تولید خودکار مستند</summary>
+      <div class="production-content auto-content">
+        <section class="production-section">
+          <h2>Paste a script and start production</h2>
+          <p>Local underwater illustrations with generic fish and diver characters. Persian and English scripts are supported. Scenes, shots, motion, transitions and subtitles are automatic; narration timing is estimated.</p>
+          <label class="field"><span>Documentary script · متن مستند</span><textarea id="auto-script" rows="6" maxlength="100000" dir="auto" placeholder="صحنه ۱: زندگی زیر آب&#10;راوی: ماهی در کنار مرجان شنا می‌کند.&#10;&#10;SCENE 2: The diver&#10;A diver observes the fish."></textarea></label>
+          <label class="field"><span>Estimated reading pace · words per minute</span><input id="auto-pace" type="number" min="80" max="240" value="140"></label>
+          <div class="inspector-actions"><button class="button button-accent" id="auto-start" type="button">Start Production</button><button id="auto-cancel" type="button" disabled>Cancel</button></div>
+          <p id="auto-status" role="status" aria-live="polite">Ready for a script. Local rules use the studio’s existing SVG designs. No AI requests or audio generation.</p>
+          <ol id="auto-stages" class="auto-stages" aria-label="Production stages"></ol>
+        </section>
+        <section class="production-section">
+          <h2>Animated preview</h2>
+          <div class="auto-preview-wrap"><div id="auto-preview" class="auto-preview" aria-label="Automatic SVG documentary preview"></div><div id="auto-subtitles" class="auto-subtitles" dir="auto" hidden></div></div>
+          <div class="auto-transport"><button id="auto-play" type="button" aria-pressed="false" disabled>Play preview</button><output id="auto-time">00:00:00 / 00:00:00</output></div>
+          <label class="field"><span>Preview time</span><input id="auto-seek" type="range" min="0" max="0" step="0.03333333333333333" value="0" disabled></label>
+          <p class="field-note">SVG preview with subtitles. Playback smoothness depends on this device. The production remains separate from your open editor project; download its JSON to keep it.</p>
+          <div class="inspector-actions"><button id="auto-project" type="button" disabled>Download project</button><button id="auto-frame" type="button" disabled>Download first 1080p SVG</button><button id="auto-plan" type="button" disabled>Download export plan</button><button id="auto-srt" type="button" disabled>Download subtitles</button><button id="auto-mp4" type="button" disabled>Download MP4 · unavailable</button></div>
+          <p id="auto-export-status" role="status">MP4 unavailable in this build. Local tool availability has not yet been checked. No video file is created.</p>
+        </section>
+      </div>
+    </details>
+
+    <nav class="scene-bar" aria-label="Scenes">
+      <div class="scene-tabs" id="scene-tabs"></div>
+      <div class="scene-actions">
+        <button class="small-button" id="add-scene" type="button"><span aria-hidden="true">＋</span> Scene</button>
+        <button class="small-button" id="duplicate-scene" type="button" title="Duplicate the active scene"><span aria-hidden="true">⧉</span> Duplicate</button>
+        <button class="small-button" id="continue-scene" type="button" title="Continue from this scene’s final poses and water phase">Continue scene</button>
+      </div>
+    </nav>
+
+    <main class="studio-layout">
+      <aside class="panel layers-panel" aria-label="Layers panel">
+        <div class="panel-heading">
+          <div><span class="eyebrow">Composition</span><h2>Layers</h2></div>
+          <button class="panel-icon" id="toggle-layer-panel" type="button" aria-expanded="true" title="Collapse layers panel">‹</button>
+        </div>
+        <div class="layer-toolbar">
+          <select id="add-layer-type" aria-label="Layer type">
+            <option value="fish">Fish character</option>
+            <option value="diver">Diver character</option>
+            <option value="background">Background</option>
+            <option value="kelp">Kelp / plant</option>
+            <option value="rock">Object / rock</option>
+            <option value="bubbles">Bubbles</option>
+            <option value="particles">Particles</option>
+            <option value="rays">Light rays</option>
+            <option value="water">Water / caustics</option>
+            <option value="text">Caption</option>
+          </select>
+          <button class="add-layer-button" id="add-layer" type="button" title="Add selected layer type">＋ Add</button>
+        </div>
+        <div class="layer-list" id="layer-list"></div>
+        <div class="layers-footnote"><span class="legend-dot cyan"></span> Editable SVG layers <span class="legend-dot gray"></span> Locked</div>
+        <div class="asset-library"><h3>Reusable assets</h3><label class="field"><span>Project library</span><select id="asset-select" aria-label="Reusable asset"></select></label><button id="insert-asset" type="button">Insert asset</button><button id="save-environment" type="button">Save environment</button></div>
+      </aside>
+
+      <section class="work-area" aria-label="Scene work area">
+        <div class="work-toolbar">
+          <div class="toolbar-group">
+            <button class="tool-button is-active" id="select-tool" type="button" title="Select and move layers">↖ <span>Select</span></button>
+            <button class="tool-button" id="guides-toggle" type="button" title="Show safe-area guides">⌗ <span>Guides</span></button>
+          </div>
+          <div class="scene-meta"><span class="live-dot"></span><span id="scene-meta-name">Into the blue</span><span class="meta-divider">·</span><span id="scene-meta-duration">00:12:00</span></div>
+          <div class="toolbar-group toolbar-right">
+            <button class="tool-button" id="fit-stage" type="button" title="Fit scene to preview">Fit</button>
+            <label class="zoom-control" title="Preview zoom"><span>Preview</span><input id="preview-zoom" type="range" min="50" max="140" value="100"><output id="preview-zoom-value">100%</output></label>
+          </div>
+        </div>
+        <div class="stage-wrap" id="stage-wrap">
+          <div class="stage-canvas" id="stage-canvas" tabindex="0" aria-label="Animated SVG scene preview"></div>
+          <div class="stage-canvas sequence-preview" id="sequence-canvas" aria-label="Documentary sequence preview" hidden></div>
+          <div class="stage-hint" id="stage-hint">Select a layer to edit · Drag to reposition</div>
+          <div class="stage-readout"><span id="stage-time">00:00:00</span><span>1280 × 720</span></div>
+          <div id="subtitle-preview" class="subtitle-preview" aria-label="Subtitle preview" hidden></div>
+        </div>
+      </section>
+
+      <aside class="panel inspector-panel" aria-label="Properties panel">
+        <div class="panel-heading">
+          <div><span class="eyebrow">Inspector</span><h2 id="inspector-title">Camera</h2></div>
+          <span class="selection-badge" id="selection-badge">CAM</span>
+        </div>
+        <div id="inspector-content"></div>
+      </aside>
+    </main>
+
+    <section class="timeline-panel" aria-label="Animation timeline">
+      <div class="timeline-head">
+        <div class="timeline-title"><span class="eyebrow">Animation</span><h2>Timeline</h2><span class="frame-rate">30 FPS</span></div>
+        <div class="transport">
+          <button class="transport-button" id="go-start" type="button" title="Go to start">|◀</button>
+          <button class="transport-button" id="previous-key" type="button" title="Previous keyframe">‹◆</button>
+          <button class="transport-button play-button" id="play-pause" type="button" title="Play">▶</button>
+          <button class="transport-button" id="stop" type="button" title="Stop">■</button>
+          <button class="transport-button" id="next-key" type="button" title="Next keyframe">◆›</button>
+          <span class="time-display" id="time-display">00:00:00</span><span class="time-slash">/</span><span class="time-display muted" id="duration-display">00:12:00</span>
+        </div>
+        <div class="timeline-actions">
+          <button id="sequence-mode" type="button" aria-pressed="false" title="Play connected scenes with transitions">Sequence</button>
+          <button id="loop-playback" type="button" aria-pressed="false">Loop</button>
+          <select id="playback-speed" aria-label="Playback speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
+          <select id="timeline-scope" aria-label="Timeline tracks"><option value="selected">Selected tracks</option><option value="all">All animated tracks</option></select>
+          <button class="auto-key-toggle is-on" id="auto-key" type="button" aria-pressed="true" title="Automatically key edited properties"><span class="key-diamond">◆</span> Auto key</button>
+          <label class="timeline-zoom"><span>Zoom</span><input id="timeline-zoom" type="range" min="60" max="180" value="100"></label>
+        </div>
+      </div>
+      <div class="playback-info"><span id="sequence-readout">Scene playback</span><output id="playback-stats" aria-label="Playback performance">Playback measurements appear while playing</output></div>
+      <div class="timeline-scroll" id="timeline-scroll">
+        <div class="timeline-inner" id="timeline-inner">
+          <div class="timeline-label-column"><span class="timeline-label-title">TRACKS</span><span class="timeline-label-subtitle">Animated properties</span></div>
+          <div class="timeline-ruler" id="timeline-ruler" role="slider" tabindex="0" aria-label="Scene time in seconds" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0"></div>
+          <div class="timeline-rows" id="timeline-rows"></div>
+          <div class="playhead" id="playhead"><span></span></div>
+        </div>
+      </div>
+    </section>
+
+    <details class="production-panel" id="production-panel">
+      <summary>Documentary production · Script &amp; storyboard</summary>
+      <div class="production-content">
+        <p id="production-summary" role="status"></p>
+        <p class="field-note">Android preview performance remains limited: last measured 15.24 callbacks/s. Production planning does not certify 30 FPS playback.</p>
+        <section class="production-section">
+          <h2>Script to scenes</h2>
+          <p>Paste text or import a .txt / .md file. Use SCENE 1: Title or Markdown headings; without headings, blank paragraphs become scenes. Local rules suggest visuals and estimate narration timing for you to review.</p>
+          <label class="field"><span>Import script · plain text or Markdown</span><input id="script-file" type="file" accept=".txt,.md,text/plain,text/markdown"></label>
+          <label class="field"><span>Documentary script · up to 100,000 characters</span><textarea id="script-input" rows="7" maxlength="100000" placeholder="SCENE 1: The reef&#10;VISUAL: Dawn over coral.&#10;NARRATOR: A new day begins beneath the waves."></textarea></label>
+          <label class="field"><span>Estimated narration pace · words per minute</span><input id="script-pace" type="number" min="80" max="240" value="140"></label>
+          <button id="split-script" type="button">Split script for review</button>
+        </section>
+        <section class="production-section"><h2>Visual consistency</h2><label class="field"><span>Shared character, palette, lighting and location notes</span><textarea id="production-style" rows="3" maxlength="2000"></textarea></label></section>
+        <section class="production-section"><h2>Storyboard review</h2><p>Review each card, then append editable scenes. Existing scenes are preserved. Storyboard ordering does not reorder scenes already created in the animation timeline.</p><button type="button" data-production-action="create-reviewed">Create all reviewed scenes</button><div id="storyboard-cards" class="storyboard-cards"></div></section>
+        <section class="production-section"><h2>Production asset library</h2><label class="field"><span>Show category</span><select id="production-asset-filter"><option value="all">All assets</option><option value="character">Characters</option><option value="background">Backgrounds</option><option value="prop">Props</option><option value="environment">Environments</option></select></label><div id="production-assets" class="storyboard-cards"></div>
+          <h3>Create reusable SVG asset</h3><div class="production-inline"><label class="field"><span>Asset type</span><select id="production-asset-type"><option value="fish">Fish character</option><option value="diver">Diver character</option><option value="background">Background</option><option value="rock">Rock prop</option><option value="kelp">Kelp prop</option><option value="water">Water / caustics</option></select></label><label class="field"><span>Name</span><input id="production-asset-name" maxlength="100"></label></div><label class="field"><span>Appearance and consistency notes</span><textarea id="production-asset-notes" maxlength="2000" rows="2"></textarea></label><button type="button" id="create-production-asset">Create library asset</button>
+        </section>
+        <section class="production-section"><h2>Generation providers</h2><p>No AI provider is connected. Image, video and narration generation are unavailable. Reviewed cards can download provider-neutral requests including the shared style guide and reusable asset references. A request file is a production plan; it contains no generated media.</p></section>
+        <section class="production-section"><h2>Audio &amp; subtitles</h2><p>Prepare text cues after creating storyboard scenes. Timing is estimated until you review it against a recording. Narration, music and sound effects stay on separate tracks. Text cues play no audio without an imported source. Storyboard edits and audio cue edits are reviewed separately.</p>
+          <button id="prepare-narration" type="button">Add missing narration cues</button><label class="production-check"><input id="subtitle-enabled" type="checkbox" checked>Preview subtitles</label><div class="inspector-actions"><button type="button" data-production-action="srt">Download SRT</button><button type="button" data-production-action="vtt">Download WebVTT</button></div>
+          <label class="field"><span>Import or relink mode</span><select id="audio-relink-select"><option value="">Import as new source</option></select></label><label class="field"><span>Real audio file · up to 50 MiB</span><input id="audio-file" type="file" accept="audio/*,.wav,.mp3,.m4a,.ogg,.flac"></label><p class="field-note">Audio bytes stay in this browser session. Saved JSON keeps source metadata and timing; reopen the original files after loading a project. Browser codec support varies.</p>
+          <div class="production-inline"><label class="field"><span>Source</span><select id="audio-source-select"></select></label><label class="field"><span>Destination track</span><select id="audio-track-kind"><option value="narration">Narration</option><option value="music">Music</option><option value="effects">Sound effects</option></select></label></div><button id="add-audio-clip" type="button">Add source to active scene</button><div id="production-audio-tracks"></div>
+        </section>
+        <section class="production-section" id="production-export"><h2>1080p export foundation</h2><p>Download an export plan or a real 1920 × 1080 SVG frame. Final MP4 export is unavailable: a rasterizer, real audio files, an H.264/AAC encoder and an MP4 muxer still need to be connected and tested. Export frames are sampled at exact timeline timestamps, independently of preview callback FPS.</p><div class="inspector-actions"><button type="button" data-production-action="export-plan">Download 1080p export plan</button><button type="button" data-production-action="export-frame">Download first 1080p SVG frame</button><button type="button" disabled>Render MP4 · encoder required</button></div></section>
+      </div>
+    </details>
+    <div class="toast-region" id="toast-region" aria-live="polite"></div>
+  </div>
+  <noscript>This animation editor requires JavaScript. Run npm start in Termux, then open the local address in your browser.</noscript>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

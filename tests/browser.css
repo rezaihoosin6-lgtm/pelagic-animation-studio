@@ -1,0 +1,6 @@
+body { margin: 12px; background: #09141d; color: #e5eeef; font: 13px system-ui, sans-serif; }
+h1 { font-size: 18px; } pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+iframe { width: 100%; height: 740px; border: 1px solid #50746e; }
+#native-preview { width: min(100%, 960px); aspect-ratio: 16 / 9; position: relative; }
+#native-preview svg { width: 100%; height: 100%; display: block; }
+.sequence-shot { position: absolute; inset: 0; background: #071b28; }
