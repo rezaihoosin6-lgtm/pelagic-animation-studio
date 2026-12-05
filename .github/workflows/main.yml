@@ -1,0 +1,40 @@
+
+name: Pelagic SVG Export
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  export-svg:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get project files
+        uses: actions/checkout@v4
+
+      - name: Find and package SVG scenes
+        shell: bash
+        run: |
+          mkdir -p output
+          mapfile -d '' files < <(
+            find . -type f -name '*.svg' \
+              -not -path './.git/*' -print0
+          )
+
+          if [ "${#files[@]}" -eq 0 ]; then
+            echo "No SVG files found."
+            exit 1
+          fi
+
+          echo "Found ${#files[@]} SVG files."
+          tar -czf output/pelagic-svg-scenes.tar.gz "${files[@]}"
+
+      - name: Upload SVG artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: pelagic-svg-scenes
+          path: output/pelagic-svg-scenes.tar.gz
+          if-no-files-found: error
